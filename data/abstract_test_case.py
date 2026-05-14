@@ -1,3 +1,4 @@
+from abc import ABC
 from enum import Enum
 
 
@@ -8,7 +9,7 @@ class TestCaseStatus(Enum):
     ERROR = "error"
 
 
-class TestCase:
+class AbstractTestCase(ABC):
     def __init__(self, id: str, name: str | None, status: TestCaseStatus = TestCaseStatus.PASSED, runtime: float | None = None):
         self._name = name
         self._id = id
@@ -30,3 +31,5 @@ class TestCase:
     @property
     def runtime(self) -> float | None:
         return self._runtime
+
+

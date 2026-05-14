@@ -1,5 +1,5 @@
 from typing import Dict, Set, List
-from data.test_case import TestCase
+from data.maven_test_case import MavenTestCase
 from data.bug import Bug
 
 
@@ -7,10 +7,10 @@ class MappingManager:
     def __init__(self):
         self._map: Dict[str, Set[str]] = {}
 
-    def register_detection(self, test: TestCase, bug: Bug):
-        if test.id not in self._map:
-            self._map[test.id] = set()
-        self._map[test.id].add(bug.id)
+    def register_detection(self, test: MavenTestCase, bug: Bug):
+        if test.maven_target not in self._map:
+            self._map[test.maven_target] = set()
+        self._map[test.maven_target].add(bug.id)
 
     @property
     def found_bugs(self) -> Set[str]:
